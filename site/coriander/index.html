@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كزبرة ناشفة · عطارة باب الخلق</title>
+  <meta name="description" content="نصف خلطة الملوخية، ونصفها الثاني الثوم.">
+  <link rel="canonical" href="https://arabybot.com/demo/attar/coriander/">
+  <link rel="alternate" hreflang="ar" href="https://arabybot.com/demo/attar/coriander/">
+  <link rel="alternate" hreflang="en" href="https://arabybot.com/demo/attar/en/coriander/">
+  
+  <link rel="icon" href="/demo/attar/icon.svg" type="image/svg+xml">
+  <meta property="og:title" content="كزبرة ناشفة">
+  <meta property="og:description" content="نصف خلطة الملوخية، ونصفها الثاني الثوم.">
+  <meta property="og:url" content="https://arabybot.com/demo/attar/coriander/">
+  <style>:root {
+  --counter: #ffffff;
+  --wall: #eef3f1;
+  --ink: #142321;
+  --soft: #51625f;
+  --door: #0e5a4f;    /* the green of the shop's door: buttons, links */
+  --door-deep: #0a453d;
+  --edge: #cfdad6;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--wall); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); font: 1.0625rem/1.7 "Segoe UI", system-ui, -apple-system, "Noto Sans Arabic", Tahoma, sans-serif; }
+a { color: var(--door); text-underline-offset: .25em; }
+:focus-visible { outline: 3px solid var(--door); outline-offset: 2px; }
+h1 { margin: 0 0 1.5rem; font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.3rem); line-height: 1.4; text-wrap: balance; }
+p { margin: 0 0 1rem; }
+button { font: inherit; cursor: pointer; }
+
+.skip { position: absolute; inset-inline-start: 1rem; top: -5rem; padding: .4rem 1rem; background: #fff; z-index: 3; }
+.skip:focus { top: 1rem; }
+.notice { margin: 0; padding: .55rem 1.25rem; background: var(--ink); color: #fff; font-size: .95rem; text-align: center; }
+.notice a { color: #fff; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem clamp(1rem, 4vw, 3rem); background: var(--door); }
+.top a { color: #fff; text-decoration: none; }
+.name { font-size: 1.35rem; font-weight: 700; }
+.other { padding: .5rem 0; }
+.other:hover { text-decoration: underline; }
+
+.counter { display: grid; gap: 2rem; max-width: 84rem; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 3rem) 6rem; }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(16.75rem, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.card { display: flex; flex-direction: column; padding: 1.1rem; background: var(--counter); border: 1px solid var(--edge); border-radius: 6px; }
+.look { flex: 1; color: inherit; text-decoration: none; }
+.look h2 { margin: .75rem 0 0; font-size: 1.2rem; line-height: 1.5; }
+.look:hover h2 { color: var(--door); text-decoration: underline; }
+.look p { color: var(--soft); }
+.jar { display: block; width: 8.5rem; height: 9.35rem; margin: 0 auto; object-fit: contain; }
+.out .jar { opacity: .45; }
+
+fieldset { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0 0 .75rem; padding: 0; border: 0; }
+legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+fieldset label { position: relative; flex: 1 1 4rem; }
+fieldset input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+fieldset span { display: block; padding: .4rem .2rem; border: 1px solid var(--edge); border-radius: 4px; color: var(--soft); font-size: .86rem; line-height: 1.6; text-align: center; white-space: nowrap; }
+fieldset b { display: block; color: var(--ink); }
+fieldset input:checked + span { border-color: var(--door); box-shadow: inset 0 0 0 1px var(--door); color: var(--ink); }
+fieldset input:focus-visible + span { outline: 3px solid var(--door); outline-offset: 2px; }
+.buy button, .send { width: 100%; min-height: 2.9rem; padding: .5rem 1rem; border: 0; border-radius: 4px; background: var(--door); color: #fff; font-weight: 600; }
+.buy button:hover, .send:hover { background: var(--door-deep); }
+.sold { margin: 0; padding: .6rem; border: 1px dashed var(--edge); border-radius: 4px; color: var(--soft); text-align: center; }
+
+.order { align-self: start; padding: 1.25rem; background: var(--counter); border: 1px solid var(--edge); border-top: 4px solid var(--door); border-radius: 6px; scroll-margin-top: 1rem; }
+.order h2 { margin: 0 0 .5rem; font-size: 1.25rem; }
+.order .empty { margin: 0; color: var(--soft); }
+.lines { margin: 0; padding: 0; list-style: none; }
+.lines li { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; padding: .75rem 0; border-bottom: 1px solid var(--edge); }
+.count { display: flex; align-items: center; gap: .25rem; grid-column: 1 / -1; }
+.count button { width: 2.5rem; height: 2.5rem; border: 1px solid var(--edge); border-radius: 4px; background: #fff; color: var(--ink); font-size: 1.2rem; line-height: 1; }
+.count button:hover { border-color: var(--door); }
+.count output { min-width: 2.25rem; text-align: center; font-variant-numeric: tabular-nums; }
+.sums { margin: .75rem 0 1rem; }
+.sums div { display: flex; justify-content: space-between; gap: 1rem; }
+.sums dd { margin: 0; }
+.total { font-size: 1.2rem; font-weight: 700; }
+.order label { display: block; margin-bottom: .75rem; }
+.order label input { display: block; width: 100%; min-height: 2.9rem; padding: .4rem .75rem; border: 1px solid #8a9a96; border-radius: 4px; background: #fff; color: inherit; font: inherit; }
+.after { margin: .6rem 0 0; color: var(--soft); font-size: .92rem; }
+.bar { position: fixed; inset: auto 0 0; z-index: 2; display: flex; align-items: center; gap: .75rem; min-height: 3.5rem; padding: .5rem 1.25rem calc(.5rem + env(safe-area-inset-bottom)); background: var(--door); color: #fff; font-weight: 600; text-decoration: none; }
+.bar-count { min-width: 1.9rem; padding: 0 .5rem; border-radius: 4px; background: #fff; color: var(--door); text-align: center; }
+.bar-total { margin-inline-start: auto; }
+
+.product { display: grid; gap: 2rem; padding: clamp(1.25rem, 4vw, 2.5rem); background: var(--counter); border: 1px solid var(--edge); border-radius: 6px; }
+.product h1 { margin: 0; }
+.product .form { color: var(--soft); }
+.product .jar { width: 12rem; height: auto; }
+.product .buy { max-width: 26rem; margin-bottom: 1.25rem; }
+.product p { max-width: 36rem; }
+
+@media (max-width: 34rem) {
+  .look { display: grid; grid-template-columns: 6rem 1fr; grid-template-rows: 1fr 1fr; column-gap: 1.25rem; margin-bottom: 1rem; }
+  .look .jar { grid-row: 1 / -1; width: 6rem; height: 6.6rem; }
+  .look h2 { align-self: end; margin: 0; }
+  .look p { margin: 0; }
+}
+@media (min-width: 62rem) {
+  .counter { grid-template-columns: 1fr 21rem; padding-bottom: 3rem; }
+  .order { position: sticky; top: 1rem; }
+  .bar { display: none !important; }
+  .product { grid-template-columns: 17rem 1fr; }
+  .product .jar { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+  <a class="skip" href="#products">إلى المنتجات</a>
+  <p class="notice">معاينة القالب المفتوح المصدر «عطّار» من <a href="https://arabybot.com/">عربي بوت</a>. المحل ومنتجاته للتجربة. <a href="https://github.com/arabybot/eleventy-attar">نزّله من GitHub</a></p>
+  <header class="top">
+    <a class="name" href="/demo/attar/">عطارة باب الخلق</a>
+    <a class="other" href="/demo/attar/en/coriander/" lang="en" hreflang="en">English</a>
+  </header>
+  <div class="counter">
+    <main id="products">
+      <article class="product">
+  <svg class="jar" viewBox="0 0 200 220" role="img" aria-label="كزبرة ناشفة">
+  <ellipse cx="100" cy="207" rx="62" ry="7" fill="#000" opacity=".08"></ellipse>
+  <path d="M52 48h96c0 10 14 16 14 34v104c0 12-8 20-20 20H58c-12 0-20-8-20-20V82c0-18 14-24 14-34z" fill="#f4f7f8"></path>
+  <path d="M38 96c20-9 40 5 62-1s42-7 62 2v89c0 12-8 20-20 20H58c-12 0-20-8-20-20z" fill="#a88d5c"></path>
+  <path d="M38 96c20-9 40 5 62-1s42-7 62 2v9c-20-9-40-8-62-2s-42-8-62 1z" fill="#fff" opacity=".22"></path>
+  <path d="M52 48h96c0 10 14 16 14 34v104c0 12-8 20-20 20H58c-12 0-20-8-20-20V82c0-18 14-24 14-34z" fill="none" stroke="#1d2b2a" stroke-opacity=".28" stroke-width="2"></path>
+  <path d="M49 66c-3 6-4 9-4 16v96" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"></path>
+  <rect x="44" y="22" width="112" height="26" rx="4" fill="#c7ced1"></rect>
+  <path d="M44 31h112M44 39h112" stroke="#98a3a7" stroke-width="1.5"></path>
+</svg>
+  <div>
+    <h1>كزبرة ناشفة</h1>
+    <p class="form">حبوب كاملة</p>
+    <p>نصف خلطة الملوخية، ونصفها الثاني الثوم.</p>
+    <form class="buy" data-slug="coriander" data-name="كزبرة ناشفة">
+  <fieldset><legend>الكمية</legend>
+    <label><input type="radio" name="grams" value="100" data-price="35" checked=""><span>100 غرام<b>35 ج.م.</b></span></label>
+    <label><input type="radio" name="grams" value="250" data-price="80"><span>250 غرامًا<b>80 ج.م.</b></span></label>
+    <label><input type="radio" name="grams" value="500" data-price="150"><span>500 غرام<b>150 ج.م.</b></span></label>
+    
+  </fieldset>
+  <button>أضف إلى الطلب</button>
+</form>
+
+    <p class="ask"><a href="https://wa.me/?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%3A%20%D9%83%D8%B2%D8%A8%D8%B1%D8%A9%20%D9%86%D8%A7%D8%B4%D9%81%D8%A9">اسأل عن المنتج على واتساب</a></p>
+    <p><a href="/demo/attar/">كل المنتجات</a></p>
+  </div>
+</article>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"كزبرة ناشفة","description":"نصف خلطة الملوخية، ونصفها الثاني الثوم.","url":"https://arabybot.com/demo/attar/coriander/","offers":{"@type":"AggregateOffer","priceCurrency":"EGP","lowPrice":35,"highPrice":150,"offerCount":3,"availability":"https://schema.org/InStock"}}</script>
+
+    </main>
+    <aside class="order" id="order" aria-labelledby="order-title">
+  <h2 id="order-title">طلبك</h2>
+  <p class="empty">لم تختر شيئًا بعد.</p>
+  <noscript><p>لإرسال الطلب من هنا فعّل JavaScript، أو راسلنا على واتساب. </p></noscript>
+  <form hidden="">
+    <ul class="lines"></ul>
+    <dl class="sums">
+      <div class="carriage"><dt>التوصيل</dt><dd></dd></div>
+      <div class="total" aria-live="polite"><dt>الإجمالي</dt><dd></dd></div>
+    </dl>
+    <label>الاسم <input name="name" autocomplete="name" required=""></label>
+    <label>عنوان التوصيل <input name="area" autocomplete="street-address" required=""></label>
+    <button class="send">أرسل الطلب على واتساب</button>
+    <p class="after">يفتح واتساب والرسالة مكتوبة. راجعها ثم أرسلها.</p>
+  </form>
+</aside>
+<a class="bar" href="#order" hidden=""><span class="bar-count"></span> <span>افتح الطلب</span> <span class="bar-total"></span></a>
+
+  </div>
+  <script type="application/json" id="shop">{"lang":"ar","whatsapp":"","currency":"EGP","delivery":{"price":60,"freeFrom":900},"text":{"dir":"rtl","name":"العربية","home":"/","title":"عطارة باب الخلق","description":"بهارات وأعشاب تُوزن يوم الطلب. اختر، وأرسل طلبك على واتساب.","lead":"بهارات وأعشاب تُوزن يوم طلبك","skip":"إلى المنتجات","quantity":"الكمية","add":"أضف إلى الطلب","less":"أقل","more":"أكثر","remove":"احذف","order":"طلبك","empty":"لم تختر شيئًا بعد.","total":"الإجمالي","delivery":"التوصيل","free":"مجاني","customer":"الاسم","area":"عنوان التوصيل","send":"أرسل الطلب على واتساب","after":"يفتح واتساب والرسالة مكتوبة. راجعها ثم أرسلها.","soldOut":"نفد","back":"كل المنتجات","from":"من","see":"افتح الطلب","missing":"لا توجد صفحة بهذا العنوان","noscript":"لإرسال الطلب من هنا فعّل JavaScript، أو راسلنا على واتساب.","ask":"اسأل عن المنتج على واتساب","message":{"hello":"السلام عليكم، أريد أن أطلب:","total":"الإجمالي","delivery":"التوصيل","name":"الاسم","area":"العنوان","ask":"السلام عليكم، أسأل عن:"}}}</script>
+  <script type="module" src="/demo/attar/basket.js"></script>
+</body>
+</html>

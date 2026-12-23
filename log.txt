@@ -1,0 +1,7 @@
+[11ty] Copied 4 Wrote 22 files in 0.26 seconds (v3.2.0)
+ar-home sideways 0 
+wide sideways 0 
+en-product sideways 0 
+ar-phone sideways 0 
+en-phone sideways 0 
+mid sideways 0 
