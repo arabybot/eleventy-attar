@@ -1,7 +1,7 @@
 <aside class="order" id="order" aria-labelledby="order-title">
   <h2 id="order-title">{{ t.order }}</h2>
   <p class="empty">{{ t.empty }}</p>
-  <noscript><p>{{ t.noscript }} <a href="{{ t.message.hello | chat(shop.whatsapp) }}"><bdi>+{{ shop.whatsapp }}</bdi></a></p></noscript>
+  <noscript><p>{{ t.noscript }} {% if shop.whatsapp %}<a href="{{ t.message.hello | chat(shop.whatsapp) }}"><bdi>+{{ shop.whatsapp }}</bdi></a>{% endif %}</p></noscript>
   <form hidden>
     <ul class="lines"></ul>
     <dl class="sums">

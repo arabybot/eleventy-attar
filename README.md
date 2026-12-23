@@ -42,7 +42,7 @@ Or press **Use this template** on GitHub. Node.js 20 or newer.
 
 | To change | Open |
 |---|---|
-| Your WhatsApp number, currency and delivery | `_data/shop.js` |
+| Your WhatsApp number (first of all), currency and delivery | `_data/shop.js` |
 | The shop's name and all its words | `_data/text.js` |
 | The products | `content/products` |
 | The colours | the top of `_includes/style.css` |

@@ -51,6 +51,7 @@ test("the link keeps signs and line breaks", () => {
   const link = chat("+20 100 000 0000", "a & b\n#1");
   assert.equal(link, "https://wa.me/201000000000?text=a%20%26%20b%0A%231");
   assert.equal(new URL(link).searchParams.get("text"), "a & b\n#1");
+  assert.equal(chat("", "hello"), "https://wa.me/?text=hello");
 });
 
 test("each page says its language and direction", () => {

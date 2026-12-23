@@ -39,4 +39,5 @@ export function message(lines, { words, currency, lang, delivery, name, area }) 
   return out.join("\n");
 }
 
+/** A chat with this number, the message already written. With no number WhatsApp asks which chat to use. */
 export const chat = (number, text) => `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;

@@ -1,6 +1,6 @@
 // Your shop. Change these lines first.
 export default {
-  whatsapp: "201000000000",  // country code, then the number, digits only
+  whatsapp: "",              // your number: country code first, digits only. Until then WhatsApp asks whom to send to
   currency: "EGP",           // EGP, SAR, AED, KWD, USD...
   url: (process.env.SITE_URL || "https://example.com").replace(/\/$/, ""),
   languages: ["ar", "en"],   // the first one lives at /, the others at /en/ and so on
