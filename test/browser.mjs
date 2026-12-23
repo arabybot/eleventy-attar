@@ -15,7 +15,7 @@ assert.ok(await page.locator(".order .empty").isVisible());
 assert.ok(await page.locator(".bar").isHidden());
 
 const cumin = page.locator('.buy[data-slug="cumin"]');
-await cumin.getByText("250 g").click();
+await cumin.getByRole("radio", { name: "250 g" }).click();
 await cumin.getByRole("button").click();
 await cumin.getByRole("button").click();
 await page.locator('.buy[data-slug="turmeric"]').getByRole("button").click();
