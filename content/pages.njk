@@ -1,0 +1,35 @@
+---
+pagination:
+  data: collections.cards
+  size: 1
+  alias: card
+  addAllPagesToCollections: true
+permalink: "{{ card.url }}"
+layout: base.njk
+eleventyComputed:
+  lang: "{{ card.lang }}"
+  title: "{{ card.name }}"
+  description: "{{ card.note }}"
+  path: "{{ card.slug }}/"
+---
+{%- set t = text[lang] -%}
+{%- set sizes = card.prices | sizes -%}
+<article class="product">
+  {% include "jar.njk" %}
+  <div>
+    <h1>{{ card.name }}</h1>
+    <p class="form">{{ card.form }}</p>
+    <p>{{ card.note }}</p>
+    {% include "buy.njk" %}
+    <p class="ask"><a href="{{ (t.message.ask + " " + card.name) | chat(shop.whatsapp) }}">{{ t.ask }}</a></p>
+    <p><a href="{{ t.home }}">{{ t.back }}</a></p>
+  </div>
+</article>
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org", "@type": "Product", name: card.name, description: card.note,
+  url: shop.url + (page.url | htmlBaseUrl),
+  offers: {
+    "@type": "AggregateOffer", priceCurrency: shop.currency, lowPrice: sizes[0].price, highPrice: sizes[sizes.length - 1].price, offerCount: sizes.length,
+    availability: "https://schema.org/OutOfStock" if card.soldOut else "https://schema.org/InStock"
+  }
+} | json | safe }}</script>

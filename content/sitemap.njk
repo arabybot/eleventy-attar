@@ -1,0 +1,10 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% for lang in shop.languages %}<url><loc>{{ shop.url }}{{ text[lang].home | htmlBaseUrl }}</loc></url>
+  {% endfor %}{% for card in collections.cards %}<url><loc>{{ shop.url }}{{ card.url | htmlBaseUrl }}</loc></url>
+  {% endfor %}
+</urlset>

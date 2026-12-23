@@ -1,0 +1,21 @@
+---
+pagination:
+  data: shop.languages
+  size: 1
+  alias: lang
+permalink: "{{ text[lang].home }}"
+layout: base.njk
+---
+{%- set t = text[lang] -%}
+<h1>{{ t.lead }}</h1>
+<ul class="shelf">
+  {% for card in collections.cards | inLanguage(lang) %}<li class="card{% if card.soldOut %} out{% endif %}">
+    <a class="look" href="{{ card.url }}">
+      {% include "jar.njk" %}
+      <h2>{{ card.name }}</h2>
+      <p>{{ card.form }}</p>
+    </a>
+    {% include "buy.njk" %}
+  </li>
+  {% endfor %}
+</ul>

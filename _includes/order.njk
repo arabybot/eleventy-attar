@@ -1,0 +1,17 @@
+<aside class="order" id="order" aria-labelledby="order-title">
+  <h2 id="order-title">{{ t.order }}</h2>
+  <p class="empty">{{ t.empty }}</p>
+  <noscript><p>{{ t.noscript }} <a href="{{ t.message.hello | chat(shop.whatsapp) }}"><bdi>+{{ shop.whatsapp }}</bdi></a></p></noscript>
+  <form hidden>
+    <ul class="lines"></ul>
+    <dl class="sums">
+      <div class="carriage"><dt>{{ t.delivery }}</dt><dd></dd></div>
+      <div class="total" aria-live="polite"><dt>{{ t.total }}</dt><dd></dd></div>
+    </dl>
+    <label>{{ t.customer }} <input name="name" autocomplete="name" required></label>
+    <label>{{ t.area }} <input name="area" autocomplete="street-address" required></label>
+    <button class="send">{{ t.send }}</button>
+    <p class="after">{{ t.after }}</p>
+  </form>
+</aside>
+<a class="bar" href="#order" hidden><span class="bar-count"></span> <span>{{ t.see }}</span> <span class="bar-total"></span></a>

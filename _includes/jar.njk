@@ -1,0 +1,12 @@
+{#- A jar drawn in the colour of its product. A product with "photo: /cumin.webp" shows its photo in its place. -#}
+{%- if card.photo %}<img class="jar" src="{{ card.photo }}" alt="{{ card.name }}" width="400" height="400" loading="lazy">
+{%- else %}<svg class="jar" viewBox="0 0 200 220" role="img" aria-label="{{ card.name }}">
+  <ellipse cx="100" cy="207" rx="62" ry="7" fill="#000" opacity=".08"/>
+  <path d="M52 48h96c0 10 14 16 14 34v104c0 12-8 20-20 20H58c-12 0-20-8-20-20V82c0-18 14-24 14-34z" fill="#f4f7f8"/>
+  <path d="M38 96c20-9 40 5 62-1s42-7 62 2v89c0 12-8 20-20 20H58c-12 0-20-8-20-20z" fill="{{ card.color }}"/>
+  <path d="M38 96c20-9 40 5 62-1s42-7 62 2v9c-20-9-40-8-62-2s-42-8-62 1z" fill="#fff" opacity=".22"/>
+  <path d="M52 48h96c0 10 14 16 14 34v104c0 12-8 20-20 20H58c-12 0-20-8-20-20V82c0-18 14-24 14-34z" fill="none" stroke="#1d2b2a" stroke-opacity=".28" stroke-width="2"/>
+  <path d="M49 66c-3 6-4 9-4 16v96" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+  <rect x="44" y="22" width="112" height="26" rx="4" fill="#c7ced1"/>
+  <path d="M44 31h112M44 39h112" stroke="#98a3a7" stroke-width="1.5"/>
+</svg>{% endif -%}

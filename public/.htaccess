@@ -1,0 +1,6 @@
+# For Apache and LiteSpeed, the servers behind most shared hosting.
+ErrorDocument 404 /404.html
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>

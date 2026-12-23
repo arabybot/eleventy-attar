@@ -1,0 +1,9 @@
+{%- set sizes = card.prices | sizes -%}
+{% if card.soldOut %}<p class="sold">{{ t.soldOut }}</p>
+{% else %}<form class="buy" data-slug="{{ card.slug }}" data-name="{{ card.name }}">
+  <fieldset><legend>{{ t.quantity }}</legend>
+    {% for size in sizes %}<label><input type="radio" name="grams" value="{{ size.grams }}" data-price="{{ size.price }}"{% if loop.first %} checked{% endif %}><span>{{ size.grams | weight(lang) }}<b>{{ size.price | money(shop.currency, lang) }}</b></span></label>
+    {% endfor %}
+  </fieldset>
+  <button>{{ t.add }}</button>
+</form>{% endif %}

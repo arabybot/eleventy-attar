@@ -1,0 +1,19 @@
+{
+  "name": "eleventy-attar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small shop for Eleventy whose orders arrive on WhatsApp, in Arabic and English",
+  "license": "MIT",
+  "author": "ArabyBot <support@arabybot.com>",
+  "repository": "github:arabybot/eleventy-attar",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "eleventy --serve --quiet",
+    "build": "eleventy",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.2.0"
+  }
+}

@@ -1,0 +1,35 @@
+{%- set t = text[lang] -%}
+{%- set address = shop.url + (page.url | htmlBaseUrl) -%}
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ t.dir }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {{ t.title }}{% else %}{{ t.title }} · {{ t.lead }}{% endif %}</title>
+  <meta name="description" content="{{ description or t.description }}">
+  {% if not missing %}<link rel="canonical" href="{{ address }}">
+  {% for other in shop.languages %}<link rel="alternate" hreflang="{{ other }}" href="{{ shop.url }}{{ (text[other].home + (path or "")) | htmlBaseUrl }}">
+  {% endfor %}{% endif %}
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <meta property="og:title" content="{{ title or t.title }}">
+  <meta property="og:description" content="{{ description or t.description }}">
+  <meta property="og:url" content="{{ address }}">
+  <style>{% include "style.css" %}</style>
+</head>
+<body>
+  <a class="skip" href="#products">{{ t.skip }}</a>
+  {% if shop.notice %}<p class="notice">{{ shop.notice[lang] | safe }}</p>{% endif %}
+  <header class="top">
+    <a class="name" href="{{ t.home }}">{{ t.title }}</a>
+    {% for other in shop.languages %}{% if other != lang %}<a class="other" href="{{ text[other].home }}{{ path }}" lang="{{ other }}" hreflang="{{ other }}">{{ text[other].name }}</a>{% endif %}{% endfor %}
+  </header>
+  <div class="counter">
+    <main id="products">
+      {{ content | safe }}
+    </main>
+    {% if not missing %}{% include "order.njk" %}{% endif %}
+  </div>
+  <script type="application/json" id="shop">{{ { lang: lang, whatsapp: shop.whatsapp, currency: shop.currency, delivery: shop.delivery, text: t } | json | safe }}</script>
+  <script type="module" src="/basket.js"></script>
+</body>
+</html>
