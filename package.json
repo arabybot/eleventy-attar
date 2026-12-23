@@ -11,7 +11,7 @@
   "scripts": {
     "start": "eleventy --serve --quiet",
     "build": "eleventy",
-    "test": "node --test"
+    "test": "node --test test/site.test.js"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.2.0"
