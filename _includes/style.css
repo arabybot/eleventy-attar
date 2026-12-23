@@ -39,9 +39,9 @@ button { font: inherit; cursor: pointer; }
 
 fieldset { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .75rem; padding: 0; border: 0; }
 legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-fieldset label { position: relative; flex: 1 1 5.5rem; }
+fieldset label { position: relative; flex: 1 1 4rem; }
 fieldset input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-fieldset span { display: block; padding: .4rem .5rem; border: 1px solid var(--edge); border-radius: 4px; color: var(--soft); font-size: .92rem; line-height: 1.5; text-align: center; }
+fieldset span { display: block; padding: .4rem .2rem; border: 1px solid var(--edge); border-radius: 4px; color: var(--soft); font-size: .9rem; line-height: 1.5; text-align: center; }
 fieldset b { display: block; color: var(--ink); }
 fieldset input:checked + span { border-color: var(--door); box-shadow: inset 0 0 0 1px var(--door); color: var(--ink); }
 fieldset input:focus-visible + span { outline: 3px solid var(--door); outline-offset: 2px; }
@@ -72,14 +72,21 @@ fieldset input:focus-visible + span { outline: 3px solid var(--door); outline-of
 .product { display: grid; gap: 2rem; padding: clamp(1.25rem, 4vw, 2.5rem); background: var(--counter); border: 1px solid var(--edge); border-radius: 6px; }
 .product h1 { margin: 0; }
 .product .form { color: var(--soft); }
-.product .jar { width: 100%; max-width: 17rem; height: auto; }
+.product .jar { width: 12rem; height: auto; }
 .product .buy { max-width: 26rem; margin-bottom: 1.25rem; }
 .product p { max-width: 36rem; }
 
+@media (max-width: 34rem) {
+  .look { display: grid; grid-template-columns: 6rem 1fr; grid-template-rows: 1fr 1fr; column-gap: 1.25rem; margin-bottom: 1rem; }
+  .look .jar { grid-row: 1 / -1; width: 6rem; height: 6.6rem; }
+  .look h2 { align-self: end; margin: 0; }
+  .look p { margin: 0; }
+}
 @media (min-width: 62rem) {
   .counter { grid-template-columns: 1fr 21rem; padding-bottom: 3rem; }
   .order { position: sticky; top: 1rem; }
   .bar { display: none !important; }
   .product { grid-template-columns: 17rem 1fr; }
+  .product .jar { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

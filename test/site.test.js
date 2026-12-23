@@ -21,7 +21,8 @@ test("each currency has its own decimals", () => {
   assert.equal(money(45, "EGP", "en"), "EGP 45");
   assert.equal(money(45.5, "SAR", "en"), "SAR 45.50");
   assert.equal(money(1.25, "KWD", "en"), "KWD 1.250");
-  assert.match(money(1.25, "KWD", "ar"), /^1\.250 دينار كويتي$/);
+  assert.equal(money(1.25, "KWD", "ar"), "1.250 د.ك.");
+  assert.equal(money(45, "EGP", "ar"), "45 ج.م.");
 });
 
 test("weights change to kilos", () => {

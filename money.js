@@ -1,14 +1,14 @@
 // Used by the pages while they are built and by the basket in the browser.
 const LOCALE = { ar: "ar-EG-u-nu-latn", en: "en-GB" };
 
-/** 45 EGP, 1.250 KWD: Intl knows how many decimals a currency has. Whole prices are written without them. */
+/** EGP 45, KWD 1.250, 45 ج.م.: Intl knows how many decimals a currency has. Whole prices are written without them. */
 export function money(value, currency, lang) {
   return new Intl.NumberFormat(LOCALE[lang], {
     style: "currency",
     currency,
-    currencyDisplay: lang === "ar" ? "name" : "code",
+    currencyDisplay: lang === "ar" ? "symbol" : "code",
     trailingZeroDisplay: "stripIfInteger",
-  }).format(value).replace(/\u00a0/g, " ");
+  }).format(value).replace(/\u00a0/g, " ").replace(/\u200f/g, "");
 }
 
 /** 250 g, 1 kg */
